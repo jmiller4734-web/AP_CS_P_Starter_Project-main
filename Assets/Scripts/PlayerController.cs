@@ -167,6 +167,22 @@ public class PlayerController : MonoBehaviour
         }
 
 
+        if (other.gameObject.CompareTag("Portal"))
+        {
+            transform.position = other.gameObject.GetComponent<Portal>().newPosition;
+            //SceneManager.LoadScene("Platformer");
+            
+
+
+        }
+
+        if (other.gameObject.CompareTag("DevPortal"))
+        {
+            SceneManager.LoadScene("Platformer");
+            transform.position = other.gameObject.GetComponent<Portal>().newPosition;
+
+
+        }
     }
     void OnCollisionEnter2D(Collision2D other)
     {

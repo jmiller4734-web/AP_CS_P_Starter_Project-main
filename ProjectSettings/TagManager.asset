@@ -16,6 +16,8 @@ TagManager:
   - Cave Trigger
   - DoubleJump
   - Ladder
+  - Portal
+  - DevPortal
   layers:
   - Default
   - TransparentFX
