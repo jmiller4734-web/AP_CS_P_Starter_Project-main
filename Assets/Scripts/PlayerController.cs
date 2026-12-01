@@ -65,9 +65,8 @@ public class PlayerController : MonoBehaviour
        xdirection = Input.GetAxisRaw("Horizontal");
        ydirection = Input.GetAxisRaw("Vertical");
        //assign vector
-       xvector = xdirection * Speed * Time.deltaTime;
-       //Position
-       transform.position += new Vector3 (xvector,yvector,0);
+       xvector = xdirection * Speed;
+       
         //rb.MovePosition( transform.position + new Vector3(xvector,yvector,0));
        AnimationUpdate();
 
@@ -108,7 +107,7 @@ public class PlayerController : MonoBehaviour
         if (!isPlatformer)
         {
             rb.linearVelocity = new Vector2 (xvector, yvector);
-            yvector = ydirection * Speed * Time.deltaTime;
+            yvector = ydirection * Speed;
         }
         else
         {
@@ -160,6 +159,14 @@ public class PlayerController : MonoBehaviour
              
         }
 
+        if (other.gameObject.CompareTag("Ladder"))
+        {
+            isPlatformer = false;
+            rb.gravityScale = 0;
+
+        }
+
+
     }
     void OnCollisionEnter2D(Collision2D other)
     {
@@ -184,9 +191,21 @@ public class PlayerController : MonoBehaviour
         }
 
 
+    }
+
+    void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("Ladder"))
+        {
+            isPlatformer = true;
+            manager.jumpsRemaining = manager.maxJumps;
+            rb.gravityScale = 1;
+        }
 
 
     }
+
+
     void Hit()
     {
     

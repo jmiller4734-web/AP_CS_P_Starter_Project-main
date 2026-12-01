@@ -15,6 +15,7 @@ TagManager:
   - Fireball
   - Cave Trigger
   - DoubleJump
+  - Ladder
   layers:
   - Default
   - TransparentFX
