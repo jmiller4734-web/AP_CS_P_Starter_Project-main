@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3397149916180694081}
   m_Layer: 0
   m_Name: Switch
-  m_TagString: Untagged
+  m_TagString: Lever
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -36,7 +36,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &-3296003464681024357
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -93,6 +93,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!61 &8741236927416490199
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -151,7 +152,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6cba3b24543de804bb04e00f7341ccd9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Lever
-  allowUnclicking: 1
   offSprite: {fileID: -1115250479, guid: 9219b7ae49a8e49c086565368e4b5301, type: 3}
   onSprite: {fileID: -1753973108, guid: 9219b7ae49a8e49c086565368e4b5301, type: 3}
   onLeverOn:

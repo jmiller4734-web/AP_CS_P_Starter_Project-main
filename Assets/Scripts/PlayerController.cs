@@ -27,11 +27,12 @@ public class PlayerController : MonoBehaviour
      bool isPlatformer = false;
 
      StatManager manager;
-
-
+    Lever lever;
+    bool Click;
 
     private void Start()
     {
+        lever = FindAnyObjectByType<Lever>();
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponentInChildren<Animator>();
         renderer = GetComponentInChildren<SpriteRenderer>();
@@ -120,6 +121,13 @@ public class PlayerController : MonoBehaviour
          rb.linearVelocityX = xvector;
         }
 
+        if (Click)
+        {
+            if (Input.GetKeyDown(KeyCode.H))
+            {
+                lever. Interact();
+            }
+        }
     }
 
 
@@ -181,6 +189,13 @@ public class PlayerController : MonoBehaviour
             SceneManager.LoadScene("Platformer");
             transform.position = other.gameObject.GetComponent<Portal>().newPosition;
 
+
+        }
+
+        if (other.gameObject.CompareTag("Lever"))
+        {
+          //       Lever.Interact();
+            Click = true;
 
         }
     }

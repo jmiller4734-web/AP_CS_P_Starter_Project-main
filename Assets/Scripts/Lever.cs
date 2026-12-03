@@ -10,10 +10,10 @@ public class Lever : MonoBehaviour
     // Events to trigger things (like opening a door)
     [SerializeField] private UnityEvent onLeverOn;
     [SerializeField] private UnityEvent onLeverOff;
-
+    [SerializeField] GameObject broken;
     private SpriteRenderer spriteRenderer;
     private bool isOn = false;
-
+    
     private void Start()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -33,6 +33,7 @@ public class Lever : MonoBehaviour
         {
             if (spriteRenderer != null && onSprite != null) spriteRenderer.sprite = onSprite;
             onLeverOn.Invoke();
+            Destroy (broken.gameObject);
         }
         else
         {
